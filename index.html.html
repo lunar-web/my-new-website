@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moonyard - Building Businesses for Tomorrow. A luxury holding company with subsidiaries in retail, agriculture, logistics, tech, and real estate.">
+  <title>Moonyard - Building Businesses for Tomorrow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#121212',
+            darkAccent: '#1e1e1e',
+            gold: '#d4af37',
+            goldLight: '#f0e68c',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+  <style id="app-style">
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .gold-text {
+      color: #d4af37;
+    }
+    
+    .navbar-item {
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .navbar-item::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #d4af37;
+      transition: width 0.3s ease;
+    }
+    
+    .navbar-item:hover::after,
+    .navbar-item.active::after {
+      width: 100%;
+    }
+    
+    .dropdown {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .dropdown.show {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-section {
+      min-height: calc(100vh - 80px);
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://cdn.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+    .card {
+      transition: all 0.3s ease;
+      background: rgba(30, 30, 30, 0.7);
+      backdrop-filter: blur(10px);
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px -5px rgba(212, 175, 55, 0.1), 0 10px 10px -5px rgba(212, 175, 55, 0.04);
+    }
+    
+    .section-title {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(to right, #d4af37, transparent);
+      bottom: 0;
+      left: 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #d4af37;
+      left: 0;
+      top: 5px;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: calc(100% + 20px);
+      background: #d4af37;
+      left: 7px;
+      top: 5px;
+      z-index: -1;
+    }
+    
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    .subsidiary-card {
+      transition: all 0.5s ease;
+      perspective: 1000px;
+    }
+    
+    .subsidiary-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .subsidiary-card:hover .subsidiary-card-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .subsidiary-card-front, .subsidiary-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    
+    .subsidiary-card-front {
+      background-color: #1e1e1e;
+      color: #fff;
+    }
+    
+    .subsidiary-card-back {
+      background-color: #d4af37;
+      color: #121212;
+      transform: rotateY(180deg);
+    }
+
+    .article-card {
+      transition: all 0.3s ease;
+    }
+    
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(212, 175, 55, 0.1), 0 4px 6px -2px rgba(212, 175, 55, 0.05);
+    }
+
+    .form-input {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      border-color: #d4af37;
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .btn {
+      transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(212, 175, 55, 0.2), 0 4px 6px -2px rgba(212, 175, 55, 0.1);
+    }
+
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px);
+      color: #d4af37;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+    }
+    
+    .slide-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    
+    .slide-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+      }
+    }
+
+    .pulse-animation {
+      animation: pulse 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="bg-dark sticky top-0 z-50 border-b border-gray-800">
+      <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center">
+            <a href="javascript:void(0)" class="flex-shrink-0">
+              <span class="text-2xl font-display font-bold gold-text">MOON<span class="text-white">YARD</span></span>
+            </a>
+          </div>
+          
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-6">
+              <a href="javascript:void(0)" class="navbar-item active text-white hover:text-gold px-3 py-2 rounded-md text-sm font-medium" data-page="home">Home</a>
+              <a href="javascript:void(0)" class="navbar-item text-gray-300 hover:text-gold px-3 py-2 rounded-md text-sm font-medium" data-page="about">About</a>
+              <div class="relative inline-block text-left">
+                <a href="javascript:void(0)" class="navbar-item text-gray-300 hover:text-gold px-3 py-2 rounded-md text-sm font-medium" id="subsidiaries-menu">
+                  Subsidiaries <i class="fas fa-chevron-down text-xs ml-1"></i>
+                </a>
+                <div id="subsidiaries-dropdown" class="dropdown absolute mt-2 w-56 rounded-md shadow-lg bg-darkAccent ring-1 ring-black ring-opacity-5 divide-y divide-gray-700">
+                  <div class="py-1">
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gold">Moonyard Retail</a>
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gold">Moonyard Agro</a>
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gold">Moonyard Logistics</a>
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gold">Moonyard Tech</a>
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gold">Moonyard Properties</a>
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gold font-medium" data-page="subsidiaries">View All</a>
+                  </div>
+                </div>
+              </div>
+              <a href="javascript:void(0)" class="navbar-item text-gray-300 hover:text-gold px-3 py-2 rounded-md text-sm font-medium" data-page="services">Services</a>
+              <a href="javascript:void(0)" class="navbar-item text-gray-300 hover:text-gold px-3 py-2 rounded-md text-sm font-medium" data-page="news">News & Blog</a>
+              <a href="javascript:void(0)" class="navbar-item text-gray-300 hover:text-gold px-3 py-2 rounded-md text-sm font-medium" data-page="careers">Careers</a>
+              <a href="javascript:void(0)" class="navbar-item text-gray-300 hover:text-gold px-3 py-2 rounded-md text-sm font-medium" data-page="contact">Contact</a>
+            </div>
+          </div>
+          
+          <div class="flex md:hidden">
+            <button id="mobile-menu-button" type="button" class="bg-darkAccent rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+              <span class="sr-only">Open main menu</span>
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a href="javascript:void(0)" class="text-white block px-3 py-2 rounded-md text-base font-medium" data-page="home">Home</a>
+          <a href="javascript:void(0)" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-page="about">About</a>
+          <a href="javascript:void(0)" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium mobile-subsidiaries-menu">
+            Subsidiaries <i class="fas fa-chevron-down text-xs ml-1"></i>
+          </a>
+          <div class="mobile-subsidiaries-dropdown hidden pl-6">
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white block px-3 py-2 text-sm">Moonyard Retail</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white block px-3 py-2 text-sm">Moonyard Agro</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white block px-3 py-2 text-sm">Moonyard Logistics</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white block px-3 py-2 text-sm">Moonyard Tech</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white block px-3 py-2 text-sm">Moonyard Properties</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-white block px-3 py-2 text-sm font-medium" data-page="subsidiaries">View All</a>
+          </div>
+          <a href="javascript:void(0)" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-page="services">Services</a>
+          <a href="javascript:void(0)" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-page="news">News & Blog</a>
+          <a href="javascript:void(0)" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-page="careers">Careers</a>
+          <a href="javascript:void(0)" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-page="contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Content Container -->
+    <main class="flex-grow">
+      <!-- Home Page -->
+      <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-section relative flex items-center justify-center">
+          <div class="absolute inset-0 bg-gradient-to-b from-transparent to-dark"></div>
+          <div class="container mx-auto px-6 z-10 text-center">
+            <div class="fade-in visible">
+              <h1 class="text-5xl md:text-7xl font-display font-bold mb-6">
+                <span class="gold-text">MOON</span><span>YARD</span>
+              </h1>
+              <p class="text-xl md:text-3xl mb-8 font-light max-w-3xl mx-auto">Building Businesses for Tomorrow</p>
+              <button class="bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn pulse-animation">
+                Discover Our Vision
+              </button>
+            </div>
+          </div>
+          <div class="absolute bottom-10 left-0 right-0 text-center">
+            <a href="#subsidiaries-showcase" class="text-white text-2xl animate-bounce">
+              <i class="fas fa-chevron-down"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- Subsidiaries Showcase -->
+        <section id="subsidiaries-showcase" class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 section-title slide-in visible">Our Ecosystem</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              <!-- Moonyard Retail -->
+              <div class="card rounded-xl overflow-hidden slide-in visible" style="transition-delay: 0.1s">
+                <div class="p-8">
+                  <div class="text-gold text-4xl mb-4">
+                    <i class="fas fa-shopping-cart"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-3">Moonyard Retail</h3>
+                  <p class="text-gray-300 mb-6">Premium supermarket chain and specialty food outlets with a focus on quality and experience.</p>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Moonyard Agro -->
+              <div class="card rounded-xl overflow-hidden slide-in visible" style="transition-delay: 0.2s">
+                <div class="p-8">
+                  <div class="text-gold text-4xl mb-4">
+                    <i class="fas fa-seedling"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-3">Moonyard Agro</h3>
+                  <p class="text-gray-300 mb-6">Sustainable farming operations including poultry, dairy, and innovative food processing.</p>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Moonyard Logistics -->
+              <div class="card rounded-xl overflow-hidden slide-in visible" style="transition-delay: 0.3s">
+                <div class="p-8">
+                  <div class="text-gold text-4xl mb-4">
+                    <i class="fas fa-truck"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-3">Moonyard Logistics</h3>
+                  <p class="text-gray-300 mb-6">End-to-end supply chain solutions with courier, transport, and delivery services.</p>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Moonyard Tech -->
+              <div class="card rounded-xl overflow-hidden slide-in visible" style="transition-delay: 0.4s">
+                <div class="p-8">
+                  <div class="text-gold text-4xl mb-4">
+                    <i class="fas fa-mobile-alt"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-3">Moonyard Tech</h3>
+                  <p class="text-gray-300 mb-6">Cutting-edge digital solutions including fintech applications and e-commerce platforms.</p>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Moonyard Properties -->
+              <div class="card rounded-xl overflow-hidden slide-in visible" style="transition-delay: 0.5s">
+                <div class="p-8">
+                  <div class="text-gold text-4xl mb-4">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-3">Moonyard Properties</h3>
+                  <p class="text-gray-300 mb-6">Premium real estate development including residential housing, commercial spaces and malls.</p>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- Our Vision -->
+              <div class="card rounded-xl overflow-hidden slide-in visible" style="transition-delay: 0.6s">
+                <div class="p-8 bg-gold text-dark">
+                  <div class="text-dark text-4xl mb-4">
+                    <i class="fas fa-lightbulb"></i>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-3">Our Vision</h3>
+                  <p class="text-gray-800 mb-6">Creating innovative businesses that shape industries and improve lives across sectors.</p>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-dark font-semibold">
+                    About Moonyard <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 section-title slide-in">Our Impact</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              <div class="p-8 border border-gray-800 rounded-xl slide-in">
+                <div class="text-gold text-3xl mb-4">
+                  <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="text-gray-300 italic mb-6">Moonyard's tech solutions have transformed how we manage our supply chain, increasing efficiency by 40% in just six months.</p>
+                <div class="flex items-center">
+                  <div class="flex-shrink-0">
+                    <img class="h-12 w-12 rounded-full object-cover" src="https://cdn.pixabay.com/photo/2016/11/29/09/38/adult-1868750_1280.jpg" alt="Client photo">
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="text-white font-semibold">Sarah Johnson</h4>
+                    <p class="text-gray-400 text-sm">CEO, Global Enterprises</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.2s">
+                <div class="text-gold text-3xl mb-4">
+                  <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="text-gray-300 italic mb-6">As an investor, Moonyard's diversified portfolio offers stability while maintaining impressive growth across all sectors.</p>
+                <div class="flex items-center">
+                  <div class="flex-shrink-0">
+                    <img class="h-12 w-12 rounded-full object-cover" src="https://cdn.pixabay.com/photo/2017/08/12/18/31/male-2634974_1280.jpg" alt="Client photo">
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="text-white font-semibold">Michael Chang</h4>
+                    <p class="text-gray-400 text-sm">Investment Director</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.4s">
+                <div class="text-gold text-3xl mb-4">
+                  <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="text-gray-300 italic mb-6">Moonyard Properties delivered our office space ahead of schedule with exceptional quality and sustainable design features.</p>
+                <div class="flex items-center">
+                  <div class="flex-shrink-0">
+                    <img class="h-12 w-12 rounded-full object-cover" src="https://cdn.pixabay.com/photo/2018/01/04/21/15/young-3061652_1280.jpg" alt="Client photo">
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="text-white font-semibold">Jessica Martinez</h4>
+                    <p class="text-gray-400 text-sm">Operations Director</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Call to Action -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2017/08/07/22/10/stars-2608563_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h2 class="text-3xl md:text-5xl font-bold mb-6 slide-in">Ready to Build Tomorrow?</h2>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Join us on our mission to shape industries and create lasting value across our portfolio of companies.</p>
+              <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6 justify-center slide-in" style="transition-delay: 0.4s">
+                <a href="javascript:void(0)" class="bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn">
+                  Partner With Us
+                </a>
+                <a href="javascript:void(0)" class="border border-gold text-gold hover:bg-gold hover:text-dark font-bold py-3 px-8 rounded-full btn">
+                  Explore Careers
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- About Page -->
+      <div id="about-page" class="page hidden">
+        <!-- Hero Section -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2017/02/15/11/05/texture-2068283_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="text-4xl md:text-6xl font-bold mb-6 slide-in">About Moonyard</h1>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Building innovative businesses across sectors, shaping tomorrow's industries today.</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Story Section -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <h2 class="text-3xl font-bold mb-8 section-title slide-in">Our Story</h2>
+                <p class="text-gray-300 mb-6 slide-in" style="transition-delay: 0.2s">Founded in 2015, Moonyard began with a single vision: to build businesses that define tomorrow's industries. What started as a small retail venture has grown into a diverse holding company with interests spanning five key sectors.</p>
+                <p class="text-gray-300 mb-6 slide-in" style="transition-delay: 0.4s">Our name represents our philosophy—like the moon influences the tides, we aim to be a force that shapes markets and industries. The "yard" signifies our role as cultivators, nurturing businesses from seed to success.</p>
+                <p class="text-gray-300 slide-in" style="transition-delay: 0.6s">Today, Moonyard comprises five core subsidiaries across retail, agriculture, logistics, technology, and real estate—each a leader in their respective fields, united by our common values and vision.</p>
+              </div>
+              <div class="relative h-80 lg:h-full min-h-[400px] rounded-xl overflow-hidden slide-in" style="transition-delay: 0.4s">
+                <img src="https://cdn.pixabay.com/photo/2017/05/10/19/58/monroe-2301707_1280.jpg" alt="Moonyard Headquarters" class="absolute inset-0 w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Mission & Vision -->
+        <section class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+              <div class="p-10 border border-gray-800 rounded-xl slide-in">
+                <div class="text-gold text-4xl mb-6">
+                  <i class="fas fa-bullseye"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Our Mission</h3>
+                <p class="text-gray-300">To create and grow businesses that deliver exceptional value, drive innovation, and positively impact communities across diverse industries.</p>
+              </div>
+              
+              <div class="p-10 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.2s">
+                <div class="text-gold text-4xl mb-6">
+                  <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Our Vision</h3>
+                <p class="text-gray-300">To be the world's most respected holding company, known for building sustainable businesses that lead their industries and shape a better future.</p>
+              </div>
+            </div>
+            
+            <div class="mt-16">
+              <h3 class="text-2xl font-bold mb-8 slide-in">Our Values</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.1s">
+                  <h4 class="text-gold font-bold mb-2">Innovation</h4>
+                  <p class="text-gray-300">We constantly seek new ideas and approaches to create value and drive progress.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.2s">
+                  <h4 class="text-gold font-bold mb-2">Excellence</h4>
+                  <p class="text-gray-300">We strive for the highest standards in everything we do, from products to processes.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <h4 class="text-gold font-bold mb-2">Integrity</h4>
+                  <p class="text-gray-300">We conduct business with transparency, honesty, and ethical principles.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <h4 class="text-gold font-bold mb-2">Sustainability</h4>
+                  <p class="text-gray-300">We build businesses with long-term vision, respecting environmental and social impact.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.5s">
+                  <h4 class="text-gold font-bold mb-2">People-First</h4>
+                  <p class="text-gray-300">We value our team members, customers, and communities as our greatest assets.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.6s">
+                  <h4 class="text-gold font-bold mb-2">Collaboration</h4>
+                  <p class="text-gray-300">We achieve more by working together across businesses and with our partners.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Timeline -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 section-title slide-in">Our Journey</h2>
+            
+            <div class="relative max-w-3xl mx-auto">
+              <div class="timeline-item slide-in">
+                <h4 class="text-gold font-bold text-xl">2015</h4>
+                <h5 class="text-white mb-2">Foundation</h5>
+                <p class="text-gray-300">Moonyard is established with its first retail outlet in downtown metropolis.</p>
+              </div>
+              
+              <div class="timeline-item slide-in" style="transition-delay: 0.2s">
+                <h4 class="text-gold font-bold text-xl">2017</h4>
+                <h5 class="text-white mb-2">Expansion into Agriculture</h5>
+                <p class="text-gray-300">Moonyard Agro is founded, starting with poultry farms and expanding to dairy production.</p>
+              </div>
+              
+              <div class="timeline-item slide-in" style="transition-delay: 0.4s">
+                <h4 class="text-gold font-bold text-xl">2019</h4>
+                <h5 class="text-white mb-2">Logistics Division Launch</h5>
+                <p class="text-gray-300">Moonyard Logistics is established to handle supply chain needs and courier services.</p>
+              </div>
+              
+              <div class="timeline-item slide-in" style="transition-delay: 0.6s">
+                <h4 class="text-gold font-bold text-xl">2021</h4>
+                <h5 class="text-white mb-2">Tech Innovation</h5>
+                <p class="text-gray-300">Moonyard Tech is founded with the launch of our first fintech application.</p>
+              </div>
+              
+              <div class="timeline-item slide-in" style="transition-delay: 0.8s">
+                <h4 class="text-gold font-bold text-xl">2023</h4>
+                <h5 class="text-white mb-2">Real Estate Ventures</h5>
+                <p class="text-gray-300">Moonyard Properties breaks ground on its first commercial development project.</p>
+              </div>
+              
+              <div class="timeline-item slide-in" style="transition-delay: 1s">
+                <h4 class="text-gold font-bold text-xl">2025</h4>
+                <h5 class="text-white mb-2">Global Expansion</h5>
+                <p class="text-gray-300">Moonyard begins international operations with new offices in three continents.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Leadership Team -->
+        <section class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 section-title slide-in">Our Leadership</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+              <div class="text-center slide-in">
+                <div class="relative w-48 h-48 rounded-full overflow-hidden mx-auto mb-6">
+                  <img src="https://cdn.pixabay.com/photo/2016/11/29/09/38/adult-1868750_1280.jpg" alt="CEO" class="w-full h-full object-cover">
+                </div>
+                <h4 class="text-xl font-bold">Alexandra Chen</h4>
+                <p class="text-gold mb-4">Chief Executive Officer</p>
+                <p class="text-gray-300">Visionary leader with 20+ years experience in business transformation and growth strategy.</p>
+              </div>
+              
+              <div class="text-center slide-in" style="transition-delay: 0.2s">
+                <div class="relative w-48 h-48 rounded-full overflow-hidden mx-auto mb-6">
+                  <img src="https://cdn.pixabay.com/photo/2017/08/12/18/31/male-2634974_1280.jpg" alt="COO" class="w-full h-full object-cover">
+                </div>
+                <h4 class="text-xl font-bold">Marcus Johnson</h4>
+                <p class="text-gold mb-4">Chief Operations Officer</p>
+                <p class="text-gray-300">Operations expert specializing in multi-sector business integration and efficiency.</p>
+              </div>
+              
+              <div class="text-center slide-in" style="transition-delay: 0.4s">
+                <div class="relative w-48 h-48 rounded-full overflow-hidden mx-auto mb-6">
+                  <img src="https://cdn.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg" alt="CFO" class="w-full h-full object-cover">
+                </div>
+                <h4 class="text-xl font-bold">David Okafor</h4>
+                <p class="text-gold mb-4">Chief Financial Officer</p>
+                <p class="text-gray-300">Financial strategist with expertise in funding growth and optimizing business portfolios.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Subsidiaries Page -->
+      <div id="subsidiaries-page" class="page hidden">
+        <!-- Hero Section -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2017/03/29/15/18/tianjin-2185510_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="text-4xl md:text-6xl font-bold mb-6 slide-in">Our Subsidiaries</h1>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Discover Moonyard's diverse portfolio of innovative businesses across sectors.</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Subsidiaries Grid -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <!-- Moonyard Retail -->
+              <div class="subsidiary-card h-80 slide-in">
+                <div class="subsidiary-card-inner h-full">
+                  <div class="subsidiary-card-front flex flex-col justify-center items-center">
+                    <div class="text-gold text-5xl mb-4">
+                      <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Moonyard Retail</h3>
+                    <p class="text-gray-300 text-center">Premium supermarket & fast food chain</p>
+                  </div>
+                  <div class="subsidiary-card-back flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-bold mb-4">Moonyard Retail</h3>
+                    <p class="mb-4 text-center">Our flagship retail division operates premium supermarkets and specialty food outlets across major cities.</p>
+                    <p class="mb-6 text-center">With a focus on quality products, exceptional customer service, and innovative shopping experiences.</p>
+                    <a href="javascript:void(0)" class="inline-flex items-center text-dark font-bold">
+                      Explore Retail <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Moonyard Agro -->
+              <div class="subsidiary-card h-80 slide-in" style="transition-delay: 0.2s">
+                <div class="subsidiary-card-inner h-full">
+                  <div class="subsidiary-card-front flex flex-col justify-center items-center">
+                    <div class="text-gold text-5xl mb-4">
+                      <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Moonyard Agro</h3>
+                    <p class="text-gray-300 text-center">Poultry, dairy, and food processing</p>
+                  </div>
+                  <div class="subsidiary-card-back flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-bold mb-4">Moonyard Agro</h3>
+                    <p class="mb-4 text-center">Our agricultural division specializes in sustainable farming operations, with a focus on poultry and dairy.</p>
+                    <p class="mb-6 text-center">We employ innovative farming techniques and food processing technologies to ensure quality and sustainability.</p>
+                    <a href="javascript:void(0)" class="inline-flex items-center text-dark font-bold">
+                      Explore Agro <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Moonyard Logistics -->
+              <div class="subsidiary-card h-80 slide-in" style="transition-delay: 0.3s">
+                <div class="subsidiary-card-inner h-full">
+                  <div class="subsidiary-card-front flex flex-col justify-center items-center">
+                    <div class="text-gold text-5xl mb-4">
+                      <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Moonyard Logistics</h3>
+                    <p class="text-gray-300 text-center">Courier, transport, and delivery services</p>
+                  </div>
+                  <div class="subsidiary-card-back flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-bold mb-4">Moonyard Logistics</h3>
+                    <p class="mb-4 text-center">Our logistics arm provides end-to-end supply chain solutions, from warehousing to last-mile delivery.</p>
+                    <p class="mb-6 text-center">With a fleet of modern vehicles and tech-enabled operations, we ensure efficiency and reliability.</p>
+                    <a href="javascript:void(0)" class="inline-flex items-center text-dark font-bold">
+                      Explore Logistics <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Moonyard Tech -->
+              <div class="subsidiary-card h-80 slide-in" style="transition-delay: 0.4s">
+                <div class="subsidiary-card-inner h-full">
+                  <div class="subsidiary-card-front flex flex-col justify-center items-center">
+                    <div class="text-gold text-5xl mb-4">
+                      <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Moonyard Tech</h3>
+                    <p class="text-gray-300 text-center">Fintech app, e-commerce, digital solutions</p>
+                  </div>
+                  <div class="subsidiary-card-back flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-bold mb-4">Moonyard Tech</h3>
+                    <p class="mb-4 text-center">Our technology division develops cutting-edge digital solutions, including fintech applications and e-commerce platforms.</p>
+                    <p class="mb-6 text-center">We leverage AI, blockchain, and mobile technologies to create seamless user experiences.</p>
+                    <a href="javascript:void(0)" class="inline-flex items-center text-dark font-bold">
+                      Explore Tech <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Moonyard Properties -->
+              <div class="subsidiary-card h-80 slide-in" style="transition-delay: 0.5s">
+                <div class="subsidiary-card-inner h-full">
+                  <div class="subsidiary-card-front flex flex-col justify-center items-center">
+                    <div class="text-gold text-5xl mb-4">
+                      <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Moonyard Properties</h3>
+                    <p class="text-gray-300 text-center">Real estate, housing, malls</p>
+                  </div>
+                  <div class="subsidiary-card-back flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-bold mb-4">Moonyard Properties</h3>
+                    <p class="mb-4 text-center">Our real estate division develops premium residential, commercial, and mixed-use properties.</p>
+                    <p class="mb-6 text-center">With a focus on sustainable design, modern amenities, and strategic locations.</p>
+                    <a href="javascript:void(0)" class="inline-flex items-center text-dark font-bold">
+                      Explore Properties <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Innovation Lab -->
+              <div class="subsidiary-card h-80 slide-in" style="transition-delay: 0.6s">
+                <div class="subsidiary-card-inner h-full">
+                  <div class="subsidiary-card-front flex flex-col justify-center items-center bg-gold text-dark">
+                    <div class="text-dark text-5xl mb-4">
+                      <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Innovation Lab</h3>
+                    <p class="text-gray-800 text-center">Incubating tomorrow's businesses</p>
+                  </div>
+                  <div class="subsidiary-card-back flex flex-col justify-center items-center" style="background-color: #121212; color: #d4af37;">
+                    <h3 class="text-2xl font-bold mb-4">Innovation Lab</h3>
+                    <p class="mb-4 text-center">Our innovation incubator works on developing new business concepts and exploring emerging markets.</p>
+                    <p class="mb-6 text-center">We invest in startups and develop internal ventures that align with our vision for the future.</p>
+                    <a href="javascript:void(0)" class="inline-flex items-center gold-text font-bold">
+                      Explore Innovation <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Synergy Section -->
+        <section class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+              <h2 class="text-3xl font-bold mb-8 section-title slide-in">Our Synergy Approach</h2>
+              <p class="text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">At Moonyard, we don't just operate separate businesses—we create powerful synergies between them. Our integrated approach allows each subsidiary to benefit from the strengths of others, creating a business ecosystem greater than the sum of its parts.</p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="p-6 border border-gray-800 rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <h4 class="text-gold font-bold mb-3">Vertical Integration</h4>
+                  <p class="text-gray-300">Our agricultural products supply our retail stores, while our logistics network ensures efficient delivery, creating a seamless supply chain.</p>
+                </div>
+                
+                <div class="p-6 border border-gray-800 rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <h4 class="text-gold font-bold mb-3">Tech-Enabled Operations</h4>
+                  <p class="text-gray-300">Moonyard Tech develops digital solutions that power operations across all our businesses, from inventory management to customer experiences.</p>
+                </div>
+                
+                <div class="p-6 border border-gray-800 rounded-lg slide-in" style="transition-delay: 0.5s">
+                  <h4 class="text-gold font-bold mb-3">Shared Resources</h4>
+                  <p class="text-gray-300">Our subsidiaries benefit from shared corporate services, knowledge exchange, and cross-functional expertise.</p>
+                </div>
+                
+                <div class="p-6 border border-gray-800 rounded-lg slide-in" style="transition-delay: 0.6s">
+                  <h4 class="text-gold font-bold mb-3">Strategic Co-location</h4>
+                  <p class="text-gray-300">Moonyard Properties develops spaces that house our retail outlets, tech hubs, and logistics centers, maximizing operational efficiency.</p>
+                </div>
+              </div>
+              
+              <div class="text-center slide-in" style="transition-delay: 0.7s">
+                <a href="javascript:void(0)" class="inline-flex items-center bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn">
+                  Learn About Our Strategy <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Services Page -->
+      <div id="services-page" class="page hidden">
+        <!-- Hero Section -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2015/07/17/22/43/student-849825_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="text-4xl md:text-6xl font-bold mb-6 slide-in">Our Services</h1>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Explore the comprehensive range of services offered across our subsidiaries.</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Retail Services -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-16">
+              <div class="w-full md:w-1/3 text-center md:text-left slide-in">
+                <div class="text-gold text-5xl mb-6">
+                  <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Retail Services</h2>
+                <p class="text-gray-300">Premium shopping experiences with quality products and exceptional customer service.</p>
+              </div>
+              
+              <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.1s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-store"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Premium Supermarkets</h4>
+                  <p class="text-gray-300">Full-service grocery stores featuring locally-sourced and international products.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.2s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-utensils"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Gourmet Food Outlets</h4>
+                  <p class="text-gray-300">Specialty restaurants and cafes with chef-crafted menus using fresh ingredients.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-gift"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Specialty Merchandise</h4>
+                  <p class="text-gray-300">Curated selection of home goods, apparel, and lifestyle products.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-credit-card"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Retail Memberships</h4>
+                  <p class="text-gray-300">Premium membership program offering exclusive benefits and personalized services.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Agro Services -->
+        <section class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row-reverse items-center md:items-start gap-16">
+              <div class="w-full md:w-1/3 text-center md:text-right slide-in">
+                <div class="text-gold text-5xl mb-6 md:ml-auto">
+                  <i class="fas fa-seedling"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Agro Services</h2>
+                <p class="text-gray-300">Sustainable agricultural operations producing quality food products with ethical farming practices.</p>
+              </div>
+              
+              <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.1s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-egg"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Poultry Farming</h4>
+                  <p class="text-gray-300">Ethically raised poultry with state-of-the-art facilities ensuring quality and welfare.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.2s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-cheese"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Dairy Production</h4>
+                  <p class="text-gray-300">Premium dairy products from our own farms, processed with cutting-edge technology.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-carrot"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Crop Production</h4>
+                  <p class="text-gray-300">Sustainable farming of vegetables, fruits, and grains using modern agricultural methods.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-industry"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Food Processing</h4>
+                  <p class="text-gray-300">Value-added production facility creating packaged foods and ready-to-eat meals.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Logistics Services -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-16">
+              <div class="w-full md:w-1/3 text-center md:text-left slide-in">
+                <div class="text-gold text-5xl mb-6">
+                  <i class="fas fa-truck"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Logistics Services</h2>
+                <p class="text-gray-300">Comprehensive supply chain solutions with a focus on efficiency, reliability, and innovation.</p>
+              </div>
+              
+              <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.1s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-box"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Express Courier</h4>
+                  <p class="text-gray-300">Fast and secure delivery services for documents and packages, with real-time tracking.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.2s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-shipping-fast"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Freight Transport</h4>
+                  <p class="text-gray-300">Bulk cargo transportation by road, rail, and sea with optimized routing and scheduling.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-warehouse"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Warehousing</h4>
+                  <p class="text-gray-300">Modern storage facilities with inventory management systems and climate-controlled options.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-route"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Supply Chain Solutions</h4>
+                  <p class="text-gray-300">End-to-end logistics management with custom solutions for businesses of all sizes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Tech Services -->
+        <section class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row-reverse items-center md:items-start gap-16">
+              <div class="w-full md:w-1/3 text-center md:text-right slide-in">
+                <div class="text-gold text-5xl mb-6 md:ml-auto">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Tech Services</h2>
+                <p class="text-gray-300">Cutting-edge digital solutions that empower businesses and enhance user experiences.</p>
+              </div>
+              
+              <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.1s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-coins"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Fintech Solutions</h4>
+                  <p class="text-gray-300">Digital payment platforms, mobile banking, and financial management applications.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.2s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-shopping-bag"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">E-commerce Platforms</h4>
+                  <p class="text-gray-300">Custom online marketplace solutions with seamless user experience and backend integration.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-robot"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">AI Applications</h4>
+                  <p class="text-gray-300">Machine learning solutions for business analytics, customer service, and process automation.</p>
+                </div>
+                
+                <div class="p-6 bg-darkAccent rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-cogs"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Enterprise Software</h4>
+                  <p class="text-gray-300">Custom business applications, CRM systems, and workflow automation tools.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Properties Services -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-16">
+              <div class="w-full md:w-1/3 text-center md:text-left slide-in">
+                <div class="text-gold text-5xl mb-6">
+                  <i class="fas fa-building"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Properties Services</h2>
+                <p class="text-gray-300">Premium real estate development with a focus on sustainability, innovation, and quality.</p>
+              </div>
+              
+              <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.1s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-home"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Residential Housing</h4>
+                  <p class="text-gray-300">Luxury apartments, townhouses, and single-family homes in prime locations.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.2s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-city"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Commercial Spaces</h4>
+                  <p class="text-gray-300">Office buildings, retail spaces, and mixed-use developments designed for modern businesses.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.3s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-shopping-mall"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Shopping Centers</h4>
+                  <p class="text-gray-300">Modern malls and retail complexes offering premium shopping and dining experiences.</p>
+                </div>
+                
+                <div class="p-6 bg-dark rounded-lg slide-in" style="transition-delay: 0.4s">
+                  <div class="text-gold text-2xl mb-3">
+                    <i class="fas fa-hotel"></i>
+                  </div>
+                  <h4 class="text-xl font-bold mb-2">Hospitality Properties</h4>
+                  <p class="text-gray-300">Boutique hotels and serviced apartments combining luxury with exceptional service.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Call to Action -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h2 class="text-3xl md:text-5xl font-bold mb-6 slide-in">Need a Custom Solution?</h2>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Our team of experts can create tailored services to meet your specific business needs across any sector.</p>
+              <div class="slide-in" style="transition-delay: 0.4s">
+                <a href="javascript:void(0)" class="bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn">
+                  Contact Our Team
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- News & Blog Page -->
+      <div id="news-page" class="page hidden">
+        <!-- Hero Section -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2017/06/26/19/03/news-2444778_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="text-4xl md:text-6xl font-bold mb-6 slide-in">News & Insights</h1>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Stay updated with the latest happenings at Moonyard and insights from our industries.</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Featured Article -->
+        <section class="py-16 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div class="relative h-80 rounded-xl overflow-hidden slide-in">
+                <img src="https://cdn.pixabay.com/photo/2014/09/19/12/30/pencils-452238_1280.jpg" alt="Featured Article" class="w-full h-full object-cover">
+              </div>
+              <div class="slide-in" style="transition-delay: 0.2s">
+                <span class="text-gold text-sm uppercase tracking-wider mb-2 block">Featured</span>
+                <h2 class="text-3xl font-bold mb-4">Moonyard Announces Global Expansion Plan for 2025</h2>
+                <p class="text-gray-300 mb-6">Moonyard Holdings today announced an ambitious global expansion strategy that will see the company establish operations in three new continents by the end of 2025...</p>
+                <div class="flex items-center text-gray-400 mb-6">
+                  <span class="mr-4"><i class="far fa-calendar mr-2"></i> June 15, 2025</span>
+                  <span><i class="far fa-user mr-2"></i> By Alexandra Chen, CEO</span>
+                </div>
+                <a href="javascript:void(0)" class="inline-flex items-center bg-gold hover:bg-goldLight text-dark font-bold py-2 px-6 rounded-full btn">
+                  Read Full Article
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Latest News -->
+        <section class="py-16 bg-dark">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 section-title slide-in">Latest News</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- News Item 1 -->
+              <div class="article-card rounded-xl overflow-hidden bg-darkAccent slide-in">
+                <div class="relative h-48">
+                  <img src="https://cdn.pixabay.com/photo/2016/03/09/09/22/workplace-1245776_1280.jpg" alt="News" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                  <span class="text-gold text-xs uppercase tracking-wider mb-2 block">Company News</span>
+                  <h3 class="text-xl font-bold mb-3">Moonyard Tech Launches Revolutionary Fintech App</h3>
+                  <p class="text-gray-300 mb-4 text-sm line-clamp-3">Our technology division has released a groundbreaking financial application that combines AI-driven insights with seamless payment solutions...</p>
+                  <div class="flex items-center text-gray-400 text-xs mb-4">
+                    <span class="mr-3"><i class="far fa-calendar mr-1"></i> May 28, 2025</span>
+                    <span><i class="far fa-clock mr-1"></i> 5 min read</span>
+                  </div>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight text-sm">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- News Item 2 -->
+              <div class="article-card rounded-xl overflow-hidden bg-darkAccent slide-in" style="transition-delay: 0.2s">
+                <div class="relative h-48">
+                  <img src="https://cdn.pixabay.com/photo/2018/01/26/18/21/matrix-3109795_1280.jpg" alt="News" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                  <span class="text-gold text-xs uppercase tracking-wider mb-2 block">Industry Insights</span>
+                  <h3 class="text-xl font-bold mb-3">The Future of Sustainable Agriculture: Moonyard's Approach</h3>
+                  <p class="text-gray-300 mb-4 text-sm line-clamp-3">Exploring how our agricultural division is implementing innovative techniques to enhance productivity while reducing environmental impact...</p>
+                  <div class="flex items-center text-gray-400 text-xs mb-4">
+                    <span class="mr-3"><i class="far fa-calendar mr-1"></i> May 20, 2025</span>
+                    <span><i class="far fa-clock mr-1"></i> 7 min read</span>
+                  </div>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight text-sm">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- News Item 3 -->
+              <div class="article-card rounded-xl overflow-hidden bg-darkAccent slide-in" style="transition-delay: 0.4s">
+                <div class="relative h-48">
+                  <img src="https://cdn.pixabay.com/photo/2014/09/20/13/52/mall-453705_1280.jpg" alt="News" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                  <span class="text-gold text-xs uppercase tracking-wider mb-2 block">Retail Trends</span>
+                  <h3 class="text-xl font-bold mb-3">Moonyard Retail Unveils Next-Generation Store Concept</h3>
+                  <p class="text-gray-300 mb-4 text-sm line-clamp-3">Our flagship retail division has introduced an innovative store format that blends digital technology with personalized shopping experiences...</p>
+                  <div class="flex items-center text-gray-400 text-xs mb-4">
+                    <span class="mr-3"><i class="far fa-calendar mr-1"></i> May 12, 2025</span>
+                    <span><i class="far fa-clock mr-1"></i> 4 min read</span>
+                  </div>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight text-sm">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- News Item 4 -->
+              <div class="article-card rounded-xl overflow-hidden bg-darkAccent slide-in" style="transition-delay: 0.6s">
+                <div class="relative h-48">
+                  <img src="https://cdn.pixabay.com/photo/2018/03/30/15/11/deer-3275594_1280.jpg" alt="News" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                  <span class="text-gold text-xs uppercase tracking-wider mb-2 block">Sustainability</span>
+                  <h3 class="text-xl font-bold mb-3">Moonyard Properties Achieves LEED Platinum Certification</h3>
+                  <p class="text-gray-300 mb-4 text-sm line-clamp-3">Our latest commercial development has received the highest level of green building certification for its innovative sustainable design...</p>
+                  <div class="flex items-center text-gray-400 text-xs mb-4">
+                    <span class="mr-3"><i class="far fa-calendar mr-1"></i> May 5, 2025</span>
+                    <span><i class="far fa-clock mr-1"></i> 6 min read</span>
+                  </div>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight text-sm">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- News Item 5 -->
+              <div class="article-card rounded-xl overflow-hidden bg-darkAccent slide-in" style="transition-delay: 0.8s">
+                <div class="relative h-48">
+                  <img src="https://cdn.pixabay.com/photo/2018/01/22/08/54/woman-3097954_1280.jpg" alt="News" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                  <span class="text-gold text-xs uppercase tracking-wider mb-2 block">Community</span>
+                  <h3 class="text-xl font-bold mb-3">Moonyard Foundation Launches $10M Education Initiative</h3>
+                  <p class="text-gray-300 mb-4 text-sm line-clamp-3">Our philanthropic arm has announced a major funding program to support STEM education in underserved communities...</p>
+                  <div class="flex items-center text-gray-400 text-xs mb-4">
+                    <span class="mr-3"><i class="far fa-calendar mr-1"></i> April 29, 2025</span>
+                    <span><i class="far fa-clock mr-1"></i> 3 min read</span>
+                  </div>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight text-sm">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <!-- News Item 6 -->
+              <div class="article-card rounded-xl overflow-hidden bg-darkAccent slide-in" style="transition-delay: 1s">
+                <div class="relative h-48">
+                  <img src="https://cdn.pixabay.com/photo/2018/01/17/07/06/laptop-3087585_1280.jpg" alt="News" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                  <span class="text-gold text-xs uppercase tracking-wider mb-2 block">Innovation</span>
+                  <h3 class="text-xl font-bold mb-3">Inside Moonyard's Innovation Lab: Shaping Tomorrow</h3>
+                  <p class="text-gray-300 mb-4 text-sm line-clamp-3">A behind-the-scenes look at our research and development center where future business concepts are being incubated...</p>
+                  <div class="flex items-center text-gray-400 text-xs mb-4">
+                    <span class="mr-3"><i class="far fa-calendar mr-1"></i> April 22, 2025</span>
+                    <span><i class="far fa-clock mr-1"></i> 8 min read</span>
+                  </div>
+                  <a href="javascript:void(0)" class="inline-flex items-center text-gold hover:text-goldLight text-sm">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-16 slide-in" style="transition-delay: 0.8s">
+              <button id="load-more-btn" class="border border-gold text-gold hover:bg-gold hover:text-dark font-bold py-3 px-8 rounded-full btn">
+                Load More Articles
+              </button>
+              <div id="loading-spinner" class="hidden mt-6 text-center">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gold"></div>
+                <p class="text-gray-400 mt-2">Loading more articles...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Newsletter -->
+        <section class="py-16 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center">
+              <h2 class="text-3xl font-bold mb-6 slide-in">Stay Updated</h2>
+              <p class="text-gray-300 mb-8 slide-in" style="transition-delay: 0.2s">Subscribe to our newsletter to receive the latest news, insights, and updates from Moonyard.</p>
+              
+              <form class="slide-in" style="transition-delay: 0.4s">
+                <div class="flex flex-col sm:flex-row gap-4">
+                  <input type="email" placeholder="Your email address" class="form-input flex-grow py-3 px-4 rounded-full" required>
+                  <button type="submit" class="bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn">
+                    Subscribe
+                  </button>
+                </div>
+                <p class="text-gray-400 text-xs mt-4">By subscribing, you agree to receive marketing communications from Moonyard.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Careers Page -->
+      <div id="careers-page" class="page hidden">
+        <!-- Hero Section -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2018/03/10/12/00/teamwork-3213924_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="text-4xl md:text-6xl font-bold mb-6 slide-in">Join Our Team</h1>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Build your career at Moonyard and help shape the businesses of tomorrow.</p>
+              <a href="#open-positions" class="bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn slide-in" style="transition-delay: 0.4s">
+                View Open Positions
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Why Join -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 section-title slide-in">Why Join Moonyard?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              <div class="p-8 bg-dark rounded-xl slide-in" style="transition-delay: 0.1s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Growth Opportunities</h3>
+                <p class="text-gray-300">With multiple subsidiaries across diverse industries, your career path can evolve in many directions within our ecosystem.</p>
+              </div>
+              
+              <div class="p-8 bg-dark rounded-xl slide-in" style="transition-delay: 0.2s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Innovation Culture</h3>
+                <p class="text-gray-300">We encourage creative thinking and provide resources to turn great ideas into reality, no matter your role.</p>
+              </div>
+              
+              <div class="p-8 bg-dark rounded-xl slide-in" style="transition-delay: 0.3s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-globe"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Global Impact</h3>
+                <p class="text-gray-300">Your work will contribute to businesses that are shaping industries and improving lives across the world.</p>
+              </div>
+              
+              <div class="p-8 bg-dark rounded-xl slide-in" style="transition-delay: 0.4s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Supportive Environment</h3>
+                <p class="text-gray-300">We believe in mentorship, continuous learning, and providing the support you need to reach your full potential.</p>
+              </div>
+              
+              <div class="p-8 bg-dark rounded-xl slide-in" style="transition-delay: 0.5s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Work-Life Balance</h3>
+                <p class="text-gray-300">We promote a healthy balance with flexible work arrangements, wellness programs, and comprehensive benefits.</p>
+              </div>
+              
+              <div class="p-8 bg-dark rounded-xl slide-in" style="transition-delay: 0.6s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Diverse Community</h3>
+                <p class="text-gray-300">Join a diverse team that values different perspectives and creates an inclusive workplace for everyone.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Open Positions -->
+        <section id="open-positions" class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 section-title slide-in">Open Positions</h2>
+            
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-4 mb-12 slide-in" style="transition-delay: 0.2s">
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full active">All Departments</button>
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full">Retail</button>
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full">Agro</button>
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full">Logistics</button>
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full">Tech</button>
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full">Properties</button>
+              <button class="bg-darkAccent hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-full">Corporate</button>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="space-y-6">
+              <!-- Job 1 -->
+              <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.3s">
+                <div class="p-6 cursor-pointer job-header flex justify-between items-center">
+                  <div>
+                    <span class="text-gold text-sm uppercase tracking-wider mb-1 block">Moonyard Tech</span>
+                    <h3 class="text-xl font-bold mb-1">Senior Frontend Developer</h3>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Remote</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-briefcase mr-1"></i> Full-time</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-clock mr-1"></i> Posted 2 days ago</span>
+                    </div>
+                  </div>
+                  <div class="text-gold text-2xl job-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+                <div class="job-details hidden border-t border-gray-800 bg-darkAccent">
+                  <div class="p-6">
+                    <h4 class="text-lg font-bold mb-3">About the Role:</h4>
+                    <p class="text-gray-300 mb-4">We're looking for an experienced Frontend Developer to join our product team. You'll work on creating engaging user interfaces for our fintech applications, collaborating closely with designers and backend developers.</p>
+                    
+                    <h4 class="text-lg font-bold mb-3">Requirements:</h4>
+                    <ul class="list-disc list-inside text-gray-300 mb-4">
+                      <li>5+ years experience with modern JavaScript frameworks (React preferred)</li>
+                      <li>Strong understanding of responsive design principles</li>
+                      <li>Experience with state management solutions (Redux, Context API)</li>
+                      <li>Knowledge of modern CSS and preprocessing tools</li>
+                      <li>Understanding of RESTful APIs and GraphQL</li>
+                      <li>Excellent communication and teamwork skills</li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                      <button class="bg-gold hover:bg-goldLight text-dark font-bold py-2 px-6 rounded-full btn">
+                        Apply for This Position
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Job 2 -->
+              <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.4s">
+                <div class="p-6 cursor-pointer job-header flex justify-between items-center">
+                  <div>
+                    <span class="text-gold text-sm uppercase tracking-wider mb-1 block">Moonyard Logistics</span>
+                    <h3 class="text-xl font-bold mb-1">Supply Chain Manager</h3>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> New York, NY</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-briefcase mr-1"></i> Full-time</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-clock mr-1"></i> Posted 1 week ago</span>
+                    </div>
+                  </div>
+                  <div class="text-gold text-2xl job-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+                <div class="job-details hidden border-t border-gray-800 bg-darkAccent">
+                  <div class="p-6">
+                    <h4 class="text-lg font-bold mb-3">About the Role:</h4>
+                    <p class="text-gray-300 mb-4">We're seeking an experienced Supply Chain Manager to optimize our logistics operations. You'll oversee end-to-end supply chain processes, identify improvement opportunities, and implement effective solutions.</p>
+                    
+                    <h4 class="text-lg font-bold mb-3">Requirements:</h4>
+                    <ul class="list-disc list-inside text-gray-300 mb-4">
+                      <li>Bachelor's degree in Supply Chain, Logistics, or related field</li>
+                      <li>7+ years experience in supply chain management</li>
+                      <li>Knowledge of logistics software and systems</li>
+                      <li>Strong analytical and problem-solving skills</li>
+                      <li>Experience with inventory management and forecasting</li>
+                      <li>Excellent leadership and communication abilities</li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                      <button class="bg-gold hover:bg-goldLight text-dark font-bold py-2 px-6 rounded-full btn">
+                        Apply for This Position
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Job 3 -->
+              <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.5s">
+                <div class="p-6 cursor-pointer job-header flex justify-between items-center">
+                  <div>
+                    <span class="text-gold text-sm uppercase tracking-wider mb-1 block">Moonyard Properties</span>
+                    <h3 class="text-xl font-bold mb-1">Architectural Designer</h3>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Chicago, IL</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-briefcase mr-1"></i> Full-time</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-clock mr-1"></i> Posted 3 days ago</span>
+                    </div>
+                  </div>
+                  <div class="text-gold text-2xl job-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+                <div class="job-details hidden border-t border-gray-800 bg-darkAccent">
+                  <div class="p-6">
+                    <h4 class="text-lg font-bold mb-3">About the Role:</h4>
+                    <p class="text-gray-300 mb-4">Join our innovative design team to create sustainable, cutting-edge architectural concepts for our real estate developments. You'll work on residential, commercial, and mixed-use projects from concept to completion.</p>
+                    
+                    <h4 class="text-lg font-bold mb-3">Requirements:</h4>
+                    <ul class="list-disc list-inside text-gray-300 mb-4">
+                      <li>Professional degree in Architecture</li>
+                      <li>3-5 years experience in architectural design</li>
+                      <li>Proficiency in AutoCAD, Revit, and 3D modeling software</li>
+                      <li>Knowledge of sustainable design principles</li>
+                      <li>Strong visual communication and presentation skills</li>
+                      <li>Understanding of building codes and regulations</li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                      <button class="bg-gold hover:bg-goldLight text-dark font-bold py-2 px-6 rounded-full btn">
+                        Apply for This Position
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Job 4 -->
+              <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.6s">
+                <div class="p-6 cursor-pointer job-header flex justify-between items-center">
+                  <div>
+                    <span class="text-gold text-sm uppercase tracking-wider mb-1 block">Moonyard Retail</span>
+                    <h3 class="text-xl font-bold mb-1">Store Experience Manager</h3>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Los Angeles, CA</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-briefcase mr-1"></i> Full-time</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-clock mr-1"></i> Posted 5 days ago</span>
+                    </div>
+                  </div>
+                  <div class="text-gold text-2xl job-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+                <div class="job-details hidden border-t border-gray-800 bg-darkAccent">
+                  <div class="p-6">
+                    <h4 class="text-lg font-bold mb-3">About the Role:</h4>
+                    <p class="text-gray-300 mb-4">We're looking for an innovative Store Experience Manager to elevate our customer experience in our flagship retail locations. You'll be responsible for creating memorable shopping journeys that blend digital and physical touchpoints.</p>
+                    
+                    <h4 class="text-lg font-bold mb-3">Requirements:</h4>
+                    <ul class="list-disc list-inside text-gray-300 mb-4">
+                      <li>Bachelor's degree in Business, Marketing, or related field</li>
+                      <li>5+ years in retail management or customer experience</li>
+                      <li>Understanding of retail technology and digital integration</li>
+                      <li>Strong leadership and team development skills</li>
+                      <li>Experience with visual merchandising and store layout</li>
+                      <li>Data-driven approach to improving customer satisfaction</li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                      <button class="bg-gold hover:bg-goldLight text-dark font-bold py-2 px-6 rounded-full btn">
+                        Apply for This Position
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Job 5 -->
+              <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.7s">
+                <div class="p-6 cursor-pointer job-header flex justify-between items-center">
+                  <div>
+                    <span class="text-gold text-sm uppercase tracking-wider mb-1 block">Moonyard Corporate</span>
+                    <h3 class="text-xl font-bold mb-1">Data Analyst</h3>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Remote</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-briefcase mr-1"></i> Full-time</span>
+                      <span class="text-gray-400 text-sm"><i class="fas fa-clock mr-1"></i> Posted 1 day ago</span>
+                    </div>
+                  </div>
+                  <div class="text-gold text-2xl job-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+                <div class="job-details hidden border-t border-gray-800 bg-darkAccent">
+                  <div class="p-6">
+                    <h4 class="text-lg font-bold mb-3">About the Role:</h4>
+                    <p class="text-gray-300 mb-4">Join our corporate analytics team to transform data into actionable insights across all Moonyard subsidiaries. You'll analyze trends, create reports, and develop models to support strategic decision-making.</p>
+                    
+                    <h4 class="text-lg font-bold mb-3">Requirements:</h4>
+                    <ul class="list-disc list-inside text-gray-300 mb-4">
+                      <li>Bachelor's degree in Statistics, Data Science, or related field</li>
+                      <li>3+ years experience in data analysis or business intelligence</li>
+                      <li>Proficiency in SQL, Excel, and data visualization tools</li>
+                      <li>Experience with Python or R for data processing</li>
+                      <li>Strong problem-solving and critical thinking skills</li>
+                      <li>Excellent communication abilities for presenting insights</li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                      <button class="bg-gold hover:bg-goldLight text-dark font-bold py-2 px-6 rounded-full btn">
+                        Apply for This Position
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Show More Button -->
+            <div class="text-center mt-16 slide-in" style="transition-delay: 0.8s">
+              <button id="show-more-jobs-btn" class="border border-gold text-gold hover:bg-gold hover:text-dark font-bold py-3 px-8 rounded-full btn">
+                Show More Positions
+              </button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 section-title slide-in">Life at Moonyard</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+              <div class="flex flex-col h-full slide-in">
+                <div class="relative h-64 rounded-t-xl overflow-hidden">
+                  <img src="https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg" alt="Employee" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-dark p-8 rounded-b-xl flex-grow">
+                  <div class="text-gold text-3xl mb-4">
+                    <i class="fas fa-quote-left"></i>
+                  </div>
+                  <p class="text-gray-300 italic mb-6">Joining Moonyard Tech has been the best career decision I've made. The collaborative environment and opportunities to work across different teams have accelerated my growth as a developer.</p>
+                  <div class="mt-auto">
+                    <h4 class="text-white font-semibold">James Wilson</h4>
+                    <p class="text-gray-400 text-sm">Full Stack Developer, Moonyard Tech</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col h-full slide-in" style="transition-delay: 0.2s">
+                <div class="relative h-64 rounded-t-xl overflow-hidden">
+                  <img src="https://cdn.pixabay.com/photo/2019/10/06/10/03/team-4529717_1280.jpg" alt="Employee" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-dark p-8 rounded-b-xl flex-grow">
+                  <div class="text-gold text-3xl mb-4">
+                    <i class="fas fa-quote-left"></i>
+                  </div>
+                  <p class="text-gray-300 italic mb-6">What I love most about working at Moonyard is the emphasis on innovation. My ideas are valued, and I've been supported in implementing new sustainability initiatives across our properties.</p>
+                  <div class="mt-auto">
+                    <h4 class="text-white font-semibold">Sophia Rahman</h4>
+                    <p class="text-gray-400 text-sm">Project Manager, Moonyard Properties</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col h-full slide-in" style="transition-delay: 0.4s">
+                <div class="relative h-64 rounded-t-xl overflow-hidden">
+                  <img src="https://cdn.pixabay.com/photo/2019/01/26/22/19/man-3957027_1280.jpg" alt="Employee" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-dark p-8 rounded-b-xl flex-grow">
+                  <div class="text-gold text-3xl mb-4">
+                    <i class="fas fa-quote-left"></i>
+                  </div>
+                  <p class="text-gray-300 italic mb-6">The mentorship at Moonyard has been exceptional. I started in operations but expressed interest in finance, and my managers created a development path that helped me transition into my current role.</p>
+                  <div class="mt-auto">
+                    <h4 class="text-white font-semibold">Daniel Park</h4>
+                    <p class="text-gray-400 text-sm">Financial Analyst, Moonyard Corporate</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Contact Page -->
+      <div id="contact-page" class="page hidden">
+        <!-- Hero Section -->
+        <section class="py-24 bg-dark relative overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://cdn.pixabay.com/photo/2017/12/02/14/38/contact-us-2993000_1280.jpg');"></div>
+          <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="text-4xl md:text-6xl font-bold mb-6 slide-in">Get in Touch</h1>
+              <p class="text-xl text-gray-300 mb-10 slide-in" style="transition-delay: 0.2s">Have questions or want to connect? Reach out to us through any of our channels.</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Contact Info & Form -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+              <!-- Contact Form -->
+              <div class="slide-in">
+                <h2 class="text-3xl font-bold mb-8 section-title">Send Us a Message</h2>
+                <form id="contact-form">
+                  <div class="mb-6">
+                    <label for="name" class="block text-gray-300 mb-2">Full Name</label>
+                    <input type="text" id="name" class="form-input w-full py-3 px-4 rounded-lg" required>
+                  </div>
+                  
+                  <div class="mb-6">
+                    <label for="email" class="block text-gray-300 mb-2">Email Address</label>
+                    <input type="email" id="email" class="form-input w-full py-3 px-4 rounded-lg" required>
+                  </div>
+                  
+                  <div class="mb-6">
+                    <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                    <input type="text" id="subject" class="form-input w-full py-3 px-4 rounded-lg" required>
+                  </div>
+                  
+                  <div class="mb-8">
+                    <label for="message" class="block text-gray-300 mb-2">Message</label>
+                    <textarea id="message" rows="6" class="form-input w-full py-3 px-4 rounded-lg" required></textarea>
+                  </div>
+                  
+                  <button type="submit" class="bg-gold hover:bg-goldLight text-dark font-bold py-3 px-8 rounded-full btn">
+                    Send Message
+                  </button>
+                </form>
+              </div>
+              
+              <!-- Contact Info -->
+              <div class="slide-in" style="transition-delay: 0.3s">
+                <h2 class="text-3xl font-bold mb-8 section-title">Contact Information</h2>
+                
+                <div class="mb-10">
+                  <h3 class="text-2xl font-bold mb-4">Headquarters</h3>
+                  <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt text-gold mr-3"></i> 123 Moon Avenue, New York, NY 10001</p>
+                  <p class="text-gray-300 mb-2"><i class="fas fa-phone text-gold mr-3"></i> +1 (555) 123-4567</p>
+                  <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-3"></i> info@moonyard.com</p>
+                </div>
+                
+                <div class="mb-10">
+                  <h3 class="text-2xl font-bold mb-4">Office Hours</h3>
+                  <p class="text-gray-300 mb-2">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                  <p class="text-gray-300 mb-2">Saturday: 10:00 AM - 2:00 PM</p>
+                  <p class="text-gray-300 mb-2">Sunday: Closed</p>
+                </div>
+                
+                <div class="mb-10">
+                  <h3 class="text-2xl font-bold mb-4">Follow Us</h3>
+                  <div class="flex space-x-6">
+                    <a href="javascript:void(0)" class="text-gray-300 hover:text-gold text-2xl social-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="javascript:void(0)" class="text-gray-300 hover:text-gold text-2xl social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="javascript:void(0)" class="text-gray-300 hover:text-gold text-2xl social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="javascript:void(0)" class="text-gray-300 hover:text-gold text-2xl social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="javascript:void(0)" class="text-gray-300 hover:text-gold text-2xl social-icon"><i class="fab fa-youtube"></i></a>
+                  </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="h-64 rounded-xl overflow-hidden">
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15831228695!2d-74.11976373946234!3d40.697663747599995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1655466894959!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Subsidiaries Contact -->
+        <section class="py-24 bg-dark">
+          <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 section-title slide-in">Contact Our Subsidiaries</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.1s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Moonyard Retail</h3>
+                <p class="text-gray-300 mb-6">For customer service, store locations, or product inquiries.</p>
+                <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-2"></i> retail@moonyard.com</p>
+                <p class="text-gray-300"><i class="fas fa-phone text-gold mr-2"></i> +1 (555) 234-5678</p>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.2s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Moonyard Agro</h3>
+                <p class="text-gray-300 mb-6">For wholesale orders, farm visits, or product information.</p>
+                <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-2"></i> agro@moonyard.com</p>
+                <p class="text-gray-300"><i class="fas fa-phone text-gold mr-2"></i> +1 (555) 345-6789</p>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.3s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-truck"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Moonyard Logistics</h3>
+                <p class="text-gray-300 mb-6">For shipping quotes, tracking, or business logistics solutions.</p>
+                <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-2"></i> logistics@moonyard.com</p>
+                <p class="text-gray-300"><i class="fas fa-phone text-gold mr-2"></i> +1 (555) 456-7890</p>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.4s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Moonyard Tech</h3>
+                <p class="text-gray-300 mb-6">For app support, digital solutions, or technology partnerships.</p>
+                <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-2"></i> tech@moonyard.com</p>
+                <p class="text-gray-300"><i class="fas fa-phone text-gold mr-2"></i> +1 (555) 567-8901</p>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.5s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-building"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Moonyard Properties</h3>
+                <p class="text-gray-300 mb-6">For leasing inquiries, property viewings, or development opportunities.</p>
+                <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-2"></i> properties@moonyard.com</p>
+                <p class="text-gray-300"><i class="fas fa-phone text-gold mr-2"></i> +1 (555) 678-9012</p>
+              </div>
+              
+              <div class="p-8 border border-gray-800 rounded-xl slide-in" style="transition-delay: 0.6s">
+                <div class="text-gold text-4xl mb-4">
+                  <i class="fas fa-handshake"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Partnerships & Investments</h3>
+                <p class="text-gray-300 mb-6">For business partnership opportunities or investment inquiries.</p>
+                <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-gold mr-2"></i> partnerships@moonyard.com</p>
+                <p class="text-gray-300"><i class="fas fa-phone text-gold mr-2"></i> +1 (555) 789-0123</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="py-24 bg-darkAccent">
+          <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+              <h2 class="text-3xl font-bold mb-16 section-title slide-in">Frequently Asked Questions</h2>
+              
+              <div class="space-y-6">
+                <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.1s">
+                  <div class="p-6 cursor-pointer faq-header flex justify-between items-center">
+                    <h3 class="text-xl font-bold">How can I apply for a job at Moonyard?</h3>
+                    <div class="text-gold text-xl faq-toggle">
+                      <i class="fas fa-plus"></i>
+                    </div>
+                  </div>
+                  <div class="faq-answer hidden border-t border-gray-800 bg-dark">
+                    <div class="p-6">
+                      <p class="text-gray-300">Visit our Careers page to browse available positions across all Moonyard subsidiaries. You can apply directly through our online portal, and our HR team will contact qualified candidates for interviews.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.2s">
+                  <div class="p-6 cursor-pointer faq-header flex justify-between items-center">
+                    <h3 class="text-xl font-bold">How can I become a supplier for Moonyard Retail?</h3>
+                    <div class="text-gold text-xl faq-toggle">
+                      <i class="fas fa-plus"></i>
+                    </div>
+                  </div>
+                  <div class="faq-answer hidden border-t border-gray-800 bg-dark">
+                    <div class="p-6">
+                      <p class="text-gray-300">We're always looking for quality products for our retail stores. Contact our procurement team at suppliers@moonyard.com with information about your products, production capacity, and pricing. Our team will review submissions and reach out if there's a potential fit.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.3s">
+                  <div class="p-6 cursor-pointer faq-header flex justify-between items-center">
+                    <h3 class="text-xl font-bold">Does Moonyard offer franchising opportunities?</h3>
+                    <div class="text-gold text-xl faq-toggle">
+                      <i class="fas fa-plus"></i>
+                    </div>
+                  </div>
+                  <div class="faq-answer hidden border-t border-gray-800 bg-dark">
+                    <div class="p-6">
+                      <p class="text-gray-300">For certain Moonyard Retail concepts, we do offer franchising opportunities in select markets. To learn more about requirements, investment levels, and available territories, please contact our franchising team at franchise@moonyard.com.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.4s">
+                  <div class="p-6 cursor-pointer faq-header flex justify-between items-center">
+                    <h3 class="text-xl font-bold">How can I get support for Moonyard Tech applications?</h3>
+                    <div class="text-gold text-xl faq-toggle">
+                      <i class="fas fa-plus"></i>
+                    </div>
+                  </div>
+                  <div class="faq-answer hidden border-t border-gray-800 bg-dark">
+                    <div class="p-6">
+                      <p class="text-gray-300">For technical support with any of our digital applications, please visit the support section within the app or contact our support team at support@moonyardtech.com. Our team is available 24/7 to assist with any issues or questions.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="border border-gray-800 rounded-xl overflow-hidden slide-in" style="transition-delay: 0.5s">
+                  <div class="p-6 cursor-pointer faq-header flex justify-between items-center">
+                    <h3 class="text-xl font-bold">Does Moonyard offer internship programs?</h3>
+                    <div class="text-gold text-xl faq-toggle">
+                      <i class="fas fa-plus"></i>
+                    </div>
+                  </div>
+                  <div class="faq-answer hidden border-t border-gray-800 bg-dark">
+                    <div class="p-6">
+                      <p class="text-gray-300">Yes, we offer internship programs across all our subsidiaries for college students and recent graduates. Internship opportunities are posted on our Careers page seasonally, typically for summer, fall, and spring terms. We also have year-round co-op positions available.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-gray-800">
+      <div class="container mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Company -->
+          <div>
+            <h3 class="text-xl font-bold mb-6 gold-text">MOONYARD</h3>
+            <p class="text-gray-300 mb-6">Building innovative businesses across sectors, shaping tomorrow's industries today.</p>
+            <div class="flex space-x-4">
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-gold social-icon"><i class="fab fa-linkedin"></i></a>
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-gold social-icon"><i class="fab fa-twitter"></i></a>
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-gold social-icon"><i class="fab fa-facebook"></i></a>
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-gold social-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+            <ul class="space-y-3">
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="home">Home</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="about">About Us</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="subsidiaries">Our Subsidiaries</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="services">Services</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="news">News & Blog</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="careers">Careers</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold" data-page="contact">Contact</a></li>
+            </ul>
+          </div>
+          
+          <!-- Subsidiaries -->
+          <div>
+            <h3 class="text-lg font-bold mb-6">Our Subsidiaries</h3>
+            <ul class="space-y-3">
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold">Moonyard Retail</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold">Moonyard Agro</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold">Moonyard Logistics</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold">Moonyard Tech</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-300 hover:text-gold">Moonyard Properties</a></li>
+            </ul>
+          </div>
+          
+          <!-- Newsletter -->
+          <div>
+            <h3 class="text-lg font-bold mb-6">Subscribe to Our Newsletter</h3>
+            <p class="text-gray-300 mb-4">Stay updated with the latest news and announcements from Moonyard.</p>
+            <form class="flex">
+              <input type="email" placeholder="Your email" class="form-input flex-grow py-2 px-3 rounded-l-md" required>
+              <button type="submit" class="bg-gold hover:bg-goldLight text-dark font-bold py-2 px-4 rounded-r-md">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+            <p class="text-gray-400 text-xs mt-3">By subscribing, you agree to our Privacy Policy.</p>
+          </div>
+        </div>
+        
+        <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">&copy; 2025 Moonyard Holdings. All rights reserved.</p>
+          <div class="flex space-x-6">
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-gold text-sm">Privacy Policy</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-gold text-sm">Terms of Service</a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-gold text-sm">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script id="app-script">
+    // Navigation functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Page Navigation
+      const navLinks = document.querySelectorAll('[data-page]');
+      const pages = document.querySelectorAll('.page');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          const pageName = this.getAttribute('data-page');
+          
+          // Update active state in navbar
+          navLinks.forEach(navLink => {
+            if (navLink.getAttribute('data-page') === pageName) {
+              navLink.classList.add('active');
+            } else {
+              navLink.classList.remove('active');
+            }
+          });
+          
+          // Show selected page, hide others
+          pages.forEach(page => {
+            if (page.id === `${pageName}-page`) {
+              page.classList.remove('hidden');
+              page.classList.add('active');
+              
+              // Trigger animation for visible elements
+              const animatedElements = page.querySelectorAll('.fade-in, .slide-in');
+              observeElements(animatedElements);
+            } else {
+              page.classList.add('hidden');
+              page.classList.remove('active');
+            }
+          });
+          
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById('mobile-menu');
+          if (mobileMenu.classList.contains('block')) {
+            mobileMenu.classList.remove('block');
+            mobileMenu.classList.add('hidden');
+          }
+          
+          // Scroll to top
+          window.scrollTo(0, 0);
+        });
+      });
+      
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      mobileMenuButton.addEventListener('click', function() {
+        if (mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('block');
+        } else {
+          mobileMenu.classList.remove('block');
+          mobileMenu.classList.add('hidden');
+        }
+      });
+      
+      // Desktop dropdown toggle
+      const subsidiariesMenu = document.getElementById('subsidiaries-menu');
+      const subsidiariesDropdown = document.getElementById('subsidiaries-dropdown');
+      
+      subsidiariesMenu.addEventListener('click', function(e) {
+        e.preventDefault();
+        subsidiariesDropdown.classList.toggle('show');
+      });
+      
+      document.addEventListener('click', function(e) {
+        if (!subsidiariesMenu.contains(e.target) && !subsidiariesDropdown.contains(e.target)) {
+          subsidiariesDropdown.classList.remove('show');
+        }
+      });
+      
+      // Mobile dropdown toggle
+      const mobileSubsidiariesMenu = document.querySelector('.mobile-subsidiaries-menu');
+      const mobileSubsidiariesDropdown = document.querySelector('.mobile-subsidiaries-dropdown');
+      
+      mobileSubsidiariesMenu.addEventListener('click', function() {
+        mobileSubsidiariesDropdown.classList.toggle('hidden');
+      });
+      
+      // Job listing accordion
+      const jobHeaders = document.querySelectorAll('.job-header');
+      jobHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const jobDetails = this.nextElementSibling;
+          const toggleIcon = this.querySelector('.job-toggle i');
+          
+          if (jobDetails.classList.contains('hidden')) {
+            jobDetails.classList.remove('hidden');
+            toggleIcon.classList.remove('fa-chevron-down');
+            toggleIcon.classList.add('fa-chevron-up');
+          } else {
+            jobDetails.classList.add('hidden');
+            toggleIcon.classList.remove('fa-chevron-up');
+            toggleIcon.classList.add('fa-chevron-down');
+          }
+        });
+      });
+      
+      // FAQ accordion
+      const faqHeaders = document.querySelectorAll('.faq-header');
+      faqHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const faqAnswer = this.nextElementSibling;
+          const toggleIcon = this.querySelector('.faq-toggle i');
+          
+          if (faqAnswer.classList.contains('hidden')) {
+            faqAnswer.classList.remove('hidden');
+            toggleIcon.classList.remove('fa-plus');
+            toggleIcon.classList.add('fa-minus');
+          } else {
+            faqAnswer.classList.add('hidden');
+            toggleIcon.classList.remove('fa-minus');
+            toggleIcon.classList.add('fa-plus');
+          }
+        });
+      });
+      
+      // Show more jobs button
+      const showMoreJobsBtn = document.getElementById('show-more-jobs-btn');
+      if (showMoreJobsBtn) {
+        showMoreJobsBtn.addEventListener('click', function() {
+          this.innerHTML = 'Loading more positions...';
+          
+          // Simulating loading
+          setTimeout(() => {
+            this.innerHTML = 'No More Positions Available';
+            this.disabled = true;
+            this.classList.add('opacity-50', 'cursor-not-allowed');
+          }, 1500);
+        });
+      }
+      
+      // Load more articles button
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const loadingSpinner = document.getElementById('loading-spinner');
+      
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function() {
+          loadMoreBtn.style.display = 'none';
+          loadingSpinner.classList.remove('hidden');
+          
+          // Simulating loading
+          setTimeout(() => {
+            loadingSpinner.classList.add('hidden');
+            loadMoreBtn.style.display = 'inline-block';
+            loadMoreBtn.innerHTML = 'No More Articles';
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          }, 1500);
+        });
+      }
+      
+      // Contact form submission
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const submitButton = this.querySelector('button[type="submit"]');
+          submitButton.innerHTML = 'Sending...';
+          
+          // Simulating form submission
+          setTimeout(() => {
+            submitButton.innerHTML = 'Message Sent';
+            submitButton.classList.add('bg-green-500');
+            contactForm.reset();
+          }, 1500);
+        });
+      }
+      
+      // Animation on scroll
+      function observeElements(elements) {
+        const options = {
+          threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, options);
+        
+        elements.forEach(element => {
+          observer.observe(element);
+        });
+      }
+      
+      // Initially observe elements on the active page
+      const activePage = document.querySelector('.page.active');
+      const initialElements = activePage.querySelectorAll('.fade-in, .slide-in');
+      observeElements(initialElements);
+      
+      // Observe elements as they come into view while scrolling
+      window.addEventListener('scroll', function() {
+        const activePage = document.querySelector('.page.active');
+        const scrollElements = activePage.querySelectorAll('.fade-in:not(.visible), .slide-in:not(.visible)');
+        observeElements(scrollElements);
+      });
+    });
+  </script>
+</body>
+</html>
